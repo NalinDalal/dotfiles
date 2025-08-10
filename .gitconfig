@@ -1,0 +1,18 @@
+[user]
+	name = Nalin
+	email = nalindalal2004@gmail.com
+[http]
+	version = HTTP/1.1
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+[url "https://"]
+	insteadOf = git://
+[url "https://github.com/"]
+	insteadOf = git@github.com:
+[credential]
+	helper = osxkeychain
+[pull]
+	rebase = false
