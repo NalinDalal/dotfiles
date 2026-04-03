@@ -1,242 +1,66 @@
-command_timeout = 2000
-
-"$schema" = 'https://starship.rs/config-schema.json'
-
-
 format = """
-[](surface0)\
-$os\
-$username\
-$shell\
-[](bg:peach fg:surface0)\
-$directory\
-[](fg:peach bg:green)\
-$git_branch\
-$git_status\
-[](fg:green bg:teal)\
-$c\
-$rust\
-$golang\
-$nodejs\
-$bun\
-$deno\
-$php\
-$java\
-$kotlin\
-$haskell\
-$python\
-[](fg:sky bg:blue)\
-$docker_context\
-[](fg:blue bg:purple)\
-$time\
-$cmd_duration\
-[](fg:purple)\
-$line_break$character"""
+$directory$git_branch$git_status$python$character$cmd_duration$buffer"""
 
-palette = 'catppuccin_mocha'
+right_format = "$time"
 
-[palettes.gruvbox_dark]
-color_fg0 = '#fbf1c7'
-color_bg1 = '#3c3836'
-color_bg3 = '#665c54'
-color_blue = '#458588'
-color_aqua = '#689d6a'
-color_green = '#98971a'
-color_orange = '#d65d0e'
-color_purple = '#b16286'
-color_red = '#cc241d'
-color_yellow = '#d79921'
+add_newline = false
 
-[palettes.catppuccin_mocha]
-rosewater = "#f5e0dc"
-flamingo = "#f2cdcd"
-pink = "#f5c2e7"
-orange = "#cba6f7"
-red = "#f38ba8"
-maroon = "#eba0ac"
-peach = "#fab387"
-yellow = "#f9e2af"
-green = "#a6e3af"
-teal = "#94e2d5"
-sky = "#89dceb"
-sapphire = "#74c7ec"
-blue = "#7bacfc"
-deepblue = "#8094ff"
-lavender = "#b4befe"
-text = "#cdd6f4"
-subtext1 = "#bac2de"
-subtext0 = "#a6adc8"
-overlay2 = "#9399b2"
-overlay1 = "#7f849c"
-overlay0 = "#6c7086"
-surface2 = "#585b70"
-surface1 = "#45475a"
-surface0 = "#313244"
-base = "#1e1e2e"
-mantle = "#181825"
-crust = "#11111b"
-
-
-[os]
-disabled = false
-style = "bg:surface0 fg:text"
-
-[os.symbols]
-Windows = "󰍲"
-Ubuntu = "󰕈"
-SUSE = ""
-Raspbian = "󰐿"
-Mint = "󰣭"
-Macos = ""
-Manjaro = ""
-Linux = "󰌽"
-Gentoo = "󰣨"
-Fedora = "󱆃"
-Alpine = ""
-Amazon = ""
-Android = ""
-Arch = "󰣇"
-Artix = "󰣇"
-CentOS = ""
-Debian = "󰣚"
-Redhat = "󱄛"
- RedHatEnterprise = "󱄛"
-
-[username]
-show_always = true
-style_user = "bg:surface0 fg:text"
-style_root = "bg:surface0 fg:text"
-format = '[ $user]($style)'
+[character]
+success_symbol = "[›](bold green)"
+error_symbol = "[›](bold red)"
+vimcmd_symbol = "[‹](bold yellow)"
 
 [directory]
-style = "fg:mantle bg:peach"
-format = "[ $path ]($style)"
-truncation_length = 0
-truncation_symbol = "󰪶 "
-
-[directory.substitutions]
- # "Documents" = "󰈙 "
- # "Downloads" = " "
- # "Music" = "󰝚 "
- # "Pictures" = " "
- # "Developer" = "󰲋 "
+style = "bright-blue"
+truncation_length = 3
+truncate_to_repo = true
+format = "[ $path]($style)/"
 
 [git_branch]
-symbol = ""
-style = "bg:teal"
-format = '[[ $symbol $branch ](fg:base bg:green)]($style)'
+symbol = "  "
+format = "[$symbol](bright-mauve)[$branch](bold white)"
 
 [git_status]
-style = "bg:teal"
-format = '[[($all_status$ahead_behind )](fg:base bg:green)]($style)'
+style = "bright-peach"
+format = "$all_status$ahead_behind"
+conflicted = "  "
+untracked = "  "
+modified = "  "
+staged = "  "
+renamed = "  "
+deleted = "  "
+stashed = "  "
+ahead = "  $count"
+behind = "  $count"
 
-[deno]
-symbol = ""
-detect_files = ['deno.json', 'deno.jsonc', 'deno.lock', 'mod.ts', 'mod.js', 'deps.ts', 'deps.js']
-format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
-
-[bun]
-detect_files = ['bun.lockb', 'bun.lock', 'bun.toml']
-symbol = ""
-format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
+[cmd_duration]
+min_time = 60
+format = "[$duration](overlay0) "
 
 [nodejs]
-symbol = "󰎙"
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
-detect_files=	['tsconfig.json']
-detect_folders=	['']
-detect_extensions = ['']
+format = "[  $version](green)"
+detect_files = ["package.json", ".nvmrc"]
 
-[c]
-symbol = " "
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
-
-[shell]
-bash_indicator = " "
-zsh_indicator = ""
-fish_indicator = " "
-format = '[ $indicator]($style)'
-style = "bg:surface0 fg:text"
+[python]
+format = "[ $virtual_env $version](bold yellow)"
+detect_files = ["pyproject.toml", "requirements.txt", ".python-version", "venv", ".venv"]
+symbol = ""
 disabled = false
 
 [rust]
-symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
+format = "[  $version](red)"
+detect_files = ["Cargo.toml"]
 
 [golang]
-symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
-detect_files = [
-    'go.mod',
-    'glide.yaml',
-    'Gopkg.yml',
-    'Gopkg.lock',
-    '.go-version',
-]
-
-[php]
-symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
-
-[java]
-symbol = " "
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
-
-[kotlin]
-symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
-
-[haskell]
-symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
-
-[python]
-symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version) ](fg:base bg:teal)]($style)'
-
-
-
-[docker_context]
-symbol = ""
-detect_files= ['docker-compose.yml', 'docker-compose.yaml', 'Dockerfile']
-style = "bg:mantle"
-format = '[[ $symbol( $context) ](fg:black bg:blue)]($style)'
-
-
-
-[lua]
-symbol = ""
-style = "bg:teal"
-format = '[[ $symbol( $version )](fg:base bg:teal)]($style)'
-detect_files = ['']
+format = "[  $version](teal)"
+detect_files = ["go.mod"]
 
 [time]
-disabled = true
-time_format = "%R"
-style = "bg:peach"
-format = '[[ $time |](fg:mantle bg:purple)]($style)'
+format = "[ $time](overlay0)"
 
-[cmd_duration]
-disabled = false
-min_time = 1
-format = "[[ $duration ](fg:mantle bg:purple)]($style)" # Customize the display format
+[username]
+show_always = false
 
-[line_break]
-disabled = false
-
-[character]
-disabled = false
-success_symbol = '[>](bold fg:blue)'
-error_symbol = '[>](bold fg:teal)'
-vimcmd_replace_one_symbol = '[<-](bold fg:purple)'
-vimcmd_replace_symbol = '[<-](bold fg:purple)'
-vimcmd_visual_symbol = '[<-](bold fg:lavender)'
+[hostname]
+ssh_only = true
+format = ""
